@@ -8,25 +8,13 @@
     }
 
     handle_path /articles/* {
-        reverse_proxy {
-            dynamic a {
-                name {$BACKEND_DOMAIN}
-                port {$BACKEND_PORT}
-                refresh 1s
-                versions ipv4 ipv6
-            }
+        reverse_proxy {$BACKEND_DOMAIN}:{$BACKEND_PORT} {
             header_up Host {upstream_hostport}
         }
     }
 
     handle {
-        reverse_proxy {
-            dynamic a {
-                name {$FRONTEND_DOMAIN}
-                port {$FRONTEND_PORT}
-                refresh 1s
-                versions ipv4 ipv6
-            }
+        reverse_proxy {$FRONTEND_DOMAIN}:{$FRONTEND_PORT} {
             header_up Host {upstream_hostport}
         }
     }
